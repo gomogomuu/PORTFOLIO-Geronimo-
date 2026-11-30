@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geronimo Cesario — Software Engineering Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#121212',
+            charcoalHover: '#161616',
+            borderMuted: '#242424',
+            borderActive: '#404040',
+            terminal: '#10B981',
+          },
+          animation: {
+            marquee: 'marquee 28s linear infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-terminal selection:text-obsidian">
+
+  <!-- SECTION 0: STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-borderMuted bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="flex h-8 w-8 items-center justify-center border border-white/20 bg-charcoal font-mono text-xs font-bold tracking-tighter text-white group-hover:border-terminal transition-colors">
+          GC
+        </div>
+        <span class="font-display text-sm font-bold tracking-wide text-white">Geronimo Cesario</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider text-neutral-400">
+        <a href="#proof" class="hover:text-white transition-colors">Proof of Work</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#framework" class="hover:text-white transition-colors">Core Stack</a>
+        <a href="#timeline" class="hover:text-white transition-colors">Timeline</a>
+        <a href="#deep-dive" class="hover:text-white transition-colors">Deep Dive</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://www.linkedin.com/in/geronimo-cesario-678a8743b/" target="_blank" rel="noopener noreferrer"
+           class="border border-borderActive bg-charcoal px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-neutral-200 hover:border-white hover:text-white transition-colors">
+          LINKEDIN
+        </a>
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/gomogomuu" target="_blank" rel="noopener noreferrer"
+           class="border border-borderActive bg-charcoal px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-neutral-200 hover:border-white hover:text-white transition-colors">
+          GITHUB
+        </a>
+        <button onclick="openModal('cv-modal')"
+                class="bg-white px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-neutral-200 transition-colors">
+          DOWNLOAD CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO & VERIFIED OUTPUT LEDGER -->
+  <section id="proof" class="relative overflow-hidden border-b border-borderMuted pt-12 pb-8 lg:pt-20 lg:pb-12">
+    <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-full lg:block lg:w-3/5">
+      <div class="relative h-full w-full hero-portrait-mask bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900">
+        <img src="./images/ProfilePage.jpg"
+             alt="Geronimo Cesario Profile"
+             class="h-full w-full object-cover object-top opacity-75 contrast-110" />
+      </div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <div class="mb-8 w-full max-w-md border border-borderActive bg-charcoal/95 p-4 shadow-2xl backdrop-blur-sm">
+          <div class="mb-3 flex items-center justify-between border-b border-borderMuted pb-2">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
+              VERIFIED TECHNICAL OUTPUT
+            </span>
+            <span class="flex items-center gap-1.5 font-mono text-[10px] text-terminal">
+              <span class="h-1.5 w-1.5 rounded-full bg-terminal animate-pulse"></span> LIVE LEDGER
+            </span>
+          </div>
+
+          <div class="space-y-2 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-400">DEPLOYED APPS</span>
+              <span class="font-semibold text-terminal">+4 LIVE SYSTEMS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-400">TECH STACKS</span>
+              <span class="font-semibold text-terminal">8+ LANGUAGES</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-400">ALGO & LIN. ALG</span>
+              <span class="font-semibold text-terminal">GRADE A (RETROFIT)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-400">ACADEMIC RESEARCH</span>
+              <span class="font-semibold text-terminal">PAPER & POSTER READY</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-neutral-400">CORE FOCUS</span>
+              <span class="font-semibold text-white">FULL-STACK & AI</span>
+            </div>
+          </div>
+
+          <div class="mt-3 border-t border-borderMuted pt-2.5 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-neutral-500">BINUS UNIVERSITY • CS '28</span>
+            <span class="text-terminal font-semibold">OPEN FOR INTERNSHIP</span>
+          </div>
+        </div>
+
+        <h1 class="font-display text-3xl font-extrabold uppercase leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+          Geronimo Cesario 
+        </h1>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+          Computer Science Undergraduate at Binus University. Focusing on full-stack web architecture, computer vision, and practical software engineering—proven through shipped code, not just titles.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#projects"
+             class="inline-flex items-center gap-2 bg-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-neutral-200 transition-colors">
+            LIHAT BUKTI PROJECT <span>↓</span>
+          </a>
+          <a href="#deep-dive"
+             class="inline-flex items-center gap-2 border border-borderActive bg-charcoal px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-neutral-200 hover:border-white hover:text-white transition-colors">
+            BEDAH ARSITEKTUR
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-14 border-y border-borderMuted bg-charcoal/80 py-3 overflow-hidden">
+        <div class="flex w-max animate-marquee items-center gap-8 font-mono text-xs tracking-wider text-neutral-300">
+          <span>SAFEBITE <span class="text-terminal">(YOLOv8 + IoT)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>TAPIN <span class="text-terminal">(NFC WEB APP)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>LOCKEDIN <span class="text-terminal">(REACT + SUPABASE)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>DESKTOP CALENDAR WIDGET <span class="text-terminal">(ELECTRON)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>LARAVEL & GO BACKEND</span>
+          <span class="text-neutral-600">•</span>
+          <span>SAFEBITE <span class="text-terminal">(YOLOv8 + IoT)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>TAPIN <span class="text-terminal">(NFC WEB APP)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>LOCKEDIN <span class="text-terminal">(REACT + SUPABASE)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>DESKTOP CALENDAR WIDGET <span class="text-terminal">(ELECTRON)</span></span>
+          <span class="text-neutral-600">•</span>
+          <span>LARAVEL & GO BACKEND</span>
+          <span class="text-neutral-600">•</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SHIPPED PROJECTS & TECHNICAL PROOF -->
+  <section id="projects" class="border-b border-borderMuted py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-terminal">01 // TRACK RECORD</span>
+          <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+            SHIPPED PROJECTS & TECHNICAL PROOF
+          </h2>
+        </div>
+        <div class="flex flex-col items-start gap-4 md:items-end">
+          <p class="max-w-md text-sm leading-relaxed text-neutral-400">
+            Bukan sekadar teori kelas. Setiap proyek dibangun untuk menyelesaikan masalah nyata—dari deteksi alergen berbasis AI hingga platform NFC fisik-ke-digital.
+          </p>
+          <div class="flex items-center gap-2">
+            <button onclick="scrollProjects(-1)" aria-label="Previous project"
+                    class="flex h-9 w-9 items-center justify-center border border-borderActive bg-charcoal font-mono text-sm text-white hover:border-white transition-colors">
+              ←
+            </button>
+            <button onclick="scrollProjects(1)" aria-label="Next project"
+                    class="flex h-9 w-9 items-center justify-center border border-borderActive bg-charcoal font-mono text-sm text-white hover:border-white transition-colors">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="projects-carousel" class="mt-10 flex gap-5 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE ENGINEERING FRAMEWORK (2x2 BENTO GRID) -->
+  <section id="framework" class="border-b border-borderMuted py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="font-mono text-xs uppercase tracking-widest text-neutral-400">BY GERONIMO CESARIO</span>
+        <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+          THE ENGINEERING FRAMEWORK
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-neutral-400">
+          Pendekatan sistematis dalam merancang, membangun, dan mengoptimalkan perangkat lunak tanpa bergantung pada struktur organisasi formal.
+        </p>
+      </div>
+
+      <div class="mt-12 border border-borderActive p-2 bg-obsidian/60">
+        <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
+          <div class="border border-borderMuted bg-charcoal p-6 hover:border-borderActive transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center border border-borderActive bg-obsidian font-mono text-terminal">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-500">PILAR 01</span>
+                <h3 class="mt-0.5 font-display text-base font-bold uppercase text-white">FULL-STACK ARCHITECTURE</h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Merancang sistem end-to-end menggunakan React, Node.js, PHP (Laravel), dan Go dengan skema database relasional terstruktur (PostgreSQL/MySQL).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-borderMuted bg-charcoal p-6 hover:border-borderActive transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center border border-borderActive bg-obsidian font-mono text-terminal">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-500">PILAR 02</span>
+                <h3 class="mt-0.5 font-display text-base font-bold uppercase text-white">APPLIED AI & COMPUTER VISION</h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Mengintegrasikan model machine learning (YOLOv8) dengan perangkat keras IoT untuk deteksi objek, nutrisi, dan peringatan alergen secara real-time.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-borderMuted bg-charcoal p-6 hover:border-borderActive transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center border border-borderActive bg-obsidian font-mono text-terminal">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-500">PILAR 03</span>
+                <h3 class="mt-0.5 font-display text-base font-bold uppercase text-white">SYSTEMS & PERFORMANCE</h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Pemahaman mendalam di level sistem operasi (I/O management, memory, concurrency) menggunakan C/C++ dan lingkungan Linux/Docker.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border border-borderMuted bg-charcoal p-6 hover:border-borderActive transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center border border-borderActive bg-obsidian font-mono text-terminal">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-500">PILAR 04</span>
+                <h3 class="mt-0.5 font-display text-base font-bold uppercase text-white">RAPID PRODUCT EXECUTION</h3>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-400">
+                  Mengubah ide mentah menjadi produk ter-deploy (Vercel, Netlify, Supabase) dengan siklus iterasi cepat dan fokus pada antarmuka yang bersih.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="mt-8 text-center font-sans text-sm italic text-neutral-300 sm:text-base">
+        “Kode yang baik bukan hanya yang berjalan di lokal, tetapi yang terukur, mudah dipelihara, dan menyelesaikan masalah pengguna.”
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE TIMELINE ("THE JOURNEY") -->
+  <section id="timeline" class="border-b border-borderMuted py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="font-mono text-xs uppercase tracking-widest text-terminal">02 // MILESTONES</span>
+      <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+        THE JOURNEY
+      </h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div id="timeline-tabs" class="flex flex-row gap-2 overflow-x-auto lg:col-span-3 lg:flex-col no-scrollbar"></div>
+        <div class="lg:col-span-5">
+          <div id="timeline-visual" class="flex h-80 flex-col justify-between border border-borderActive bg-charcoal p-6 sm:h-96"></div>
+        </div>
+        <div class="lg:col-span-4">
+          <div id="timeline-narrative" class="flex h-full flex-col justify-between border border-borderMuted bg-charcoal/70 p-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE SYSTEM DEEP-DIVE -->
+  <section id="deep-dive" class="border-b border-borderMuted py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-terminal">03 // FEATURED SYSTEM BREAKDOWN</span>
+          <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-4xl">
+            Bedah arsitektur proyek yang siap diuji.
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-neutral-400">
+            Pilih modul di sebelah kiri untuk melihat implementasi teknis, alur data, dan antarmuka langsung.
+          </p>
+        </div>
+        <div class="border border-terminal/40 bg-terminal/10 px-3 py-1.5 font-mono text-xs text-terminal">
+          PRODUCTION-TESTED MODULES
+        </div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div id="deepdive-tabs" class="flex flex-col gap-3 lg:col-span-4"></div>
+        <div class="lg:col-span-8">
+          <div class="border border-borderActive bg-charcoal shadow-2xl">
+            <div class="flex items-center justify-between border-b border-borderMuted bg-obsidian px-4 py-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-neutral-700"></span>
+              </div>
+              <div id="browser-url" class="border border-borderMuted bg-charcoal px-4 py-1 font-mono text-[11px] text-neutral-400">
+                tapin.netlify.app/p/MT001
+              </div>
+              <span class="font-mono text-[10px] text-terminal">HTTPS 200 OK</span>
+            </div>
+            <div id="browser-canvas" class="relative min-h-[320px] p-6 sm:p-8"></div>
+          </div>
+          <div id="browser-callouts" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MINIMALIST FOOTER -->
+  <footer class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-8 border-b border-borderMuted pb-12 md:flex-row md:items-center">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-terminal">NEXT STEP</span>
+          <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
+            READY TO CONTRIBUTE TO YOUR ENGINEERING TEAM.
+          </h2>
+          <p class="mt-2 text-sm text-neutral-400">
+            Tersedia untuk posisi Software Engineer / Full-Stack / AI Intern (Semester 6–7).
+          </p>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="copyEmail()" id="copy-email-btn"
+                  class="border border-borderActive bg-charcoal px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white hover:border-terminal transition-colors">
+            COPY EMAIL
+          </button>
+          <a href="https://www.linkedin.com/in/geronimo-cesario-678a8743b/" target="_blank" rel="noopener noreferrer"
+             class="border border-borderActive bg-charcoal px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white hover:border-white transition-colors">
+            LINKEDIN ↗
+          </a>
+          <a href="https://github.com/gomogomuu" target="_blank" rel="noopener noreferrer"
+             class="border border-borderActive bg-charcoal px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white hover:border-white transition-colors">
+            GITHUB ↗
+          </a>
+          <button onclick="openModal('cv-modal')"
+                  class="bg-white px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-neutral-200 transition-colors">
+            VIEW RESUME
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col justify-between gap-4 font-mono text-xs text-neutral-500 sm:flex-row">
+        <span>© 2026 Geronimo Cesario Alimang. All rights reserved.</span>
+        <span>Built with Precision • Dark Terminal Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl border border-borderActive bg-charcoal p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeModal('project-modal')" class="absolute top-5 right-5 font-mono text-sm text-neutral-400 hover:text-white">
+        [ESC / X]
+      </button>
+      <div id="project-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- RESUME / CV PREVIEW MODAL -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-borderActive bg-charcoal p-6 sm:p-8 shadow-2xl">
+      <div class="mb-6 flex items-center justify-between border-b border-borderMuted pb-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-terminal">CURRICULUM VITAE // PREVIEW</span>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-obsidian hover:bg-neutral-200">
+            PRINT / SAVE PDF
+          </button>
+          <button onclick="closeModal('cv-modal')" class="font-mono text-xs text-neutral-400 hover:text-white">
+            [CLOSE]
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-printable" class="space-y-5 text-sm text-neutral-300">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white">GERONIMO CESARIO ALIMANG</h3>
+          <p class="font-mono text-xs text-terminal">Computer Science Undergraduate • Binus University (Expected 2028)</p>
+          <p class="mt-1 font-mono text-xs text-neutral-400">GitHub: github.com/gomogomuu • Email: geronimocesario1@gmail.com • Indonesia</p>
+        </div>
+
+        <div class="border-t border-borderMuted pt-4">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white">TECHNICAL SKILLS</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-neutral-300">
+            <strong>Languages:</strong> C, C++, Python, Java, Go, PHP, JavaScript (ES6+), SQL<br/>
+            <strong>Web & Frameworks:</strong> React, Vite, Node.js, Laravel, Electron, HTML5/CSS3, Tailwind CSS<br/>
+            <strong>Database & Tools:</strong> PostgreSQL, MySQL, Supabase, Docker, Kubernetes, Git, Linux, YOLOv8
+          </p>
+        </div>
+
+        <div class="border-t border-borderMuted pt-4">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white">SELECTED ENGINEERING PROJECTS</h4>
+          <ul class="mt-2 space-y-2.5 text-xs">
+            <li>
+              <strong class="text-white">SafeBite — Food Nutrition & Allergen Detection (YOLOv8 + IoT):</strong> Merancang sistem deteksi makanan real-time berbasis computer vision serta menyusun draf riset ilmiah dan poster presentasi A1.
+            </li>
+            <li>
+              <strong class="text-white">TapIn — NFC Physical-to-Digital Profile Platform:</strong> Mengembangkan aplikasi web ter-deploy di Netlify yang menghubungkan keychain/kartu NFC ke halaman profil dinamis berbasis token.
+            </li>
+            <li>
+              <strong class="text-white">LockedIn — Full-Stack Student Task Manager:</strong> Membangun platform manajemen tugas menggunakan React, Vite, Node.js, dan PostgreSQL (Supabase) yang ter-deploy di Vercel.
+            </li>
+            <li>
+              <strong class="text-white">Frameless Desktop Calendar Widget:</strong> Mengembangkan aplikasi desktop transparan dengan Electron, HTML/CSS, dan Node.js untuk pengingat jadwal ringan.
+            </li>
+          </ul>
+        </div>
+
+        <div class="border-t border-borderMuted pt-4">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-white">ACADEMIC HIGHLIGHTS</h4>
+          <p class="mt-1 text-xs text-neutral-300">
+            • Meraih nilai <strong>A</strong> pada mata kuliah inti <em>Algorithm and Programming</em> serta <em>Linear Algebra</em>.<br/>
+            • Aktif mengembangkan solusi perangkat lunak kolaboratif dengan arsitektur REST API dan autentikasi berbasis peran.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
