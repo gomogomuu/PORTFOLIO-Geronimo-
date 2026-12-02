@@ -1,0 +1,24 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #cv-printable,
+  #cv-printable * {
+    visibility: visible;
+  }
+
+  #cv-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  #cv-printable * {
+    color: #000 !important;
+    border-color: #d4d4d4 !important;
+  }
+}

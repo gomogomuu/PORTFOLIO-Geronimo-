@@ -5,40 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Geronimo Cesario — Software Engineering Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#0A0A0A',
-            charcoal: '#121212',
-            charcoalHover: '#161616',
-            borderMuted: '#242424',
-            borderActive: '#404040',
-            terminal: '#10B981',
-          },
-          animation: {
-            marquee: 'marquee 28s linear infinite',
-          },
-          keyframes: {
-            marquee: {
-              '0%': { transform: 'translateX(0%)' },
-              '100%': { transform: 'translateX(-50%)' },
-            },
-          },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
 </head>
 <body class="antialiased selection:bg-terminal selection:text-obsidian">
 
@@ -65,7 +37,6 @@
            class="border border-borderActive bg-charcoal px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-neutral-200 hover:border-white hover:text-white transition-colors">
           LINKEDIN
         </a>
-      <div class="flex items-center gap-2.5">
         <a href="https://github.com/gomogomuu" target="_blank" rel="noopener noreferrer"
            class="border border-borderActive bg-charcoal px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider text-neutral-200 hover:border-white hover:text-white transition-colors">
           GITHUB
@@ -84,7 +55,7 @@
       <div class="relative h-full w-full hero-portrait-mask bg-gradient-to-tr from-neutral-900 via-neutral-800 to-neutral-900">
         <img src="./images/ProfilePage.jpg"
              alt="Geronimo Cesario Profile"
-             class="h-full w-full object-cover object-top opacity-75 contrast-110" />
+             class="h-full w-full object-cover object-top opacity-75 contrast-[1.1]" />
       </div>
     </div>
 
@@ -392,8 +363,8 @@
   </footer>
 
   <!-- PROJECT DETAIL MODAL -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="relative w-full max-w-2xl border border-borderActive bg-charcoal p-6 sm:p-8 shadow-2xl">
+  <div id="project-modal" onclick="if (event.target === this) closeModal('project-modal')" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-borderActive bg-charcoal p-6 sm:p-8 shadow-2xl">
       <button onclick="closeModal('project-modal')" class="absolute top-5 right-5 font-mono text-sm text-neutral-400 hover:text-white">
         [ESC / X]
       </button>
@@ -402,7 +373,7 @@
   </div>
 
   <!-- RESUME / CV PREVIEW MODAL -->
-  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+  <div id="cv-modal" onclick="if (event.target === this) closeModal('cv-modal')" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <div class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-borderActive bg-charcoal p-6 sm:p-8 shadow-2xl">
       <div class="mb-6 flex items-center justify-between border-b border-borderMuted pb-4">
         <span class="font-mono text-xs uppercase tracking-widest text-terminal">CURRICULUM VITAE // PREVIEW</span>
@@ -461,6 +432,18 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Data -->
+  <script src="js/data/projects.data.js"></script>
+  <script src="js/data/timeline.data.js"></script>
+  <script src="js/data/deep-dive.data.js"></script>
+
+  <!-- Utilities & Components -->
+  <script src="js/utils/modal.js"></script>
+  <script src="js/components/projects.js"></script>
+  <script src="js/components/timeline.js"></script>
+  <script src="js/components/deep-dive.js"></script>
+
+  <!-- Entry Point -->
+  <script src="js/main.js"></script>
 </body>
 </html>
