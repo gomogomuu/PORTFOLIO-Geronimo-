@@ -2,12 +2,18 @@
 let currentProjectIndex = 0;
 let currentSlideIndex = 0;
 
+function getVisibleProjects() {
+  return projectsData.filter(proj => !proj.hidden);
+}
+
 function renderProjects() {
   const carousel = document.getElementById('projects-carousel');
   carousel.innerHTML = '';
 
-  projectsData.forEach((proj, idx) => {
-    const thumbSrc = proj.images && proj.images.length > 0 ? proj.images[0].src : '';
+  getVisibleProjects().forEach((proj, idx) => {
+    const images = proj.images || [];
+    const thumb = images[0];
+    const thumbSrc = thumb ? thumb.src : '';
     const card = document.createElement('div');
     card.className = 'min-w-[290px] sm:min-w-[330px] flex-1 snap-start border border-borderMuted bg-charcoal p-5 flex flex-col justify-between hover:border-borderActive transition-all cursor-pointer group';
     card.onclick = () => openProjectModal(idx);
@@ -23,11 +29,11 @@ function renderProjects() {
         <div class="mt-4 border border-borderMuted bg-obsidian overflow-hidden">
           ${thumbSrc ? `
             <div class="relative h-36 w-full overflow-hidden border-b border-borderMuted bg-neutral-900">
-              <img src="${thumbSrc}" alt="${proj.title}"
+              <img src="${thumbSrc}" alt="${thumb && thumb.alt ? thumb.alt : proj.title}" loading="lazy" decoding="async"
                    onerror="this.parentElement.style.display='none'"
                    class="h-full w-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300" />
               <span class="absolute bottom-2 right-2 bg-obsidian/90 border border-borderActive px-2 py-0.5 font-mono text-[10px] text-neutral-300">
-                ${proj.images.length} SCREENSHOT${proj.images.length > 1 ? 'S' : ''}
+                ${images.length} SCREENSHOT${images.length > 1 ? 'S' : ''}
               </span>
             </div>
           ` : ''}
@@ -61,7 +67,7 @@ function openProjectModal(index) {
 }
 
 function changeProjectSlide(step) {
-  const imgs = projectsData[currentProjectIndex].images || [];
+  const imgs = getVisibleProjects()[currentProjectIndex].images || [];
   if (imgs.length <= 1) return;
   currentSlideIndex = (currentSlideIndex + step + imgs.length) % imgs.length;
   renderProjectModal();
@@ -75,19 +81,19 @@ function goToProjectSlide(slideIdx) {
 function handleModalImageError(imgEl, src) {
   const placeholder = document.createElement('div');
   placeholder.className = 'p-6 text-center font-mono text-xs text-neutral-500';
-  placeholder.textContent = `[Taruh file ${src} di folder proyek untuk menampilkan screenshot]`;
+  placeholder.textContent = `[Gambar belum tersedia: ${src}]`;
   imgEl.replaceWith(placeholder);
 }
 
 function renderProjectModal() {
-  const p = projectsData[currentProjectIndex];
+  const p = getVisibleProjects()[currentProjectIndex];
   const imgs = p.images || [];
   const activeImg = imgs[currentSlideIndex];
 
   const sliderHTML = imgs.length > 0 ? `
     <div class="mt-5 border border-borderActive bg-obsidian">
       <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 flex items-center justify-center">
-        <img src="${activeImg.src}" alt="${p.title} screenshot ${currentSlideIndex + 1}"
+        <img src="${activeImg.src}" alt="${activeImg.alt || p.title + ' screenshot ' + (currentSlideIndex + 1)}"
              onerror="handleModalImageError(this, '${activeImg.src}')"
              class="h-full w-full object-contain" />
         ${imgs.length > 1 ? `
@@ -117,8 +123,10 @@ function renderProjectModal() {
   ` : '';
 
   document.getElementById('project-modal-content').innerHTML = `
-    <span class="font-mono text-xs uppercase tracking-widest text-terminal">${p.tag} // ${p.year}</span>
-    <h3 class="mt-1 font-display text-2xl font-bold uppercase text-white">${p.title}</h3>
+    <div class="pr-24">
+      <span class="font-mono text-xs uppercase tracking-widest text-terminal">${p.tag} // ${p.year}</span>
+      <h3 class="mt-1 font-display text-2xl font-bold uppercase text-white">${p.title}</h3>
+    </div>
     ${sliderHTML}
     <div class="mt-5 space-y-4 text-sm">
       <div>

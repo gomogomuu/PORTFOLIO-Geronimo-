@@ -52,6 +52,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeModal('project-modal');
     closeModal('cv-modal');
+    closeModal('certificate-modal');
     return;
   }
 
@@ -59,5 +60,11 @@ document.addEventListener('keydown', (e) => {
   if (projectModal && !projectModal.classList.contains('hidden')) {
     if (e.key === 'ArrowLeft') changeProjectSlide(-1);
     if (e.key === 'ArrowRight') changeProjectSlide(1);
+  }
+
+  const certificateModal = document.getElementById('certificate-modal');
+  if (certificateModal && !certificateModal.classList.contains('hidden')) {
+    if (e.key === 'ArrowLeft') changeTimelineSlide(-1);
+    if (e.key === 'ArrowRight') changeTimelineSlide(1);
   }
 });

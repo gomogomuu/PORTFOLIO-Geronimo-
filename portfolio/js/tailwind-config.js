@@ -15,7 +15,7 @@ tailwind.config = {
         terminal: '#10B981',
       },
       animation: {
-        marquee: 'marquee 28s linear infinite',
+        marquee: 'marquee 48s linear infinite',
       },
       keyframes: {
         marquee: {

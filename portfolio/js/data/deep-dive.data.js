@@ -7,10 +7,10 @@ const deepDiveData = [
     url: 'tapin.netlify.app/p/MT001',
     uiHTML: `
       <div class="mx-auto max-w-md border border-borderActive bg-obsidian p-5">
-        <div class="flex items-center justify-between border-b border-borderMuted pb-3">
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center bg-terminal/20 font-mono text-xs font-bold text-terminal">MT</div>
-            <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderMuted pb-3">
+          <div class="flex min-w-0 items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center bg-terminal/20 font-mono text-xs font-bold text-terminal">MT</div>
+            <div class="min-w-0 break-words">
               <div class="font-display text-sm font-bold text-white">Mi Tiluan — F&B Partner</div>
               <div class="font-mono text-[11px] text-neutral-400">Token ID: MT001 • Verified NFC Tag</div>
             </div>
@@ -39,8 +39,8 @@ const deepDiveData = [
     url: 'lockedin-app.vercel.app/dashboard',
     uiHTML: `
       <div class="border border-borderActive bg-obsidian p-5 font-mono text-xs">
-        <div class="mb-3 flex items-center justify-between border-b border-borderMuted pb-2">
-          <span class="text-white font-semibold">TASK PIPELINE // POSTGRESQL</span>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-borderMuted pb-2">
+          <span class="min-w-0 break-words text-white font-semibold">TASK PIPELINE // POSTGRESQL</span>
           <span class="text-terminal">SYNCED</span>
         </div>
         <div class="space-y-2">
@@ -72,8 +72,8 @@ const deepDiveData = [
     url: 'safebite.research/inference-engine',
     uiHTML: `
       <div class="border border-borderActive bg-obsidian p-5 font-mono text-xs">
-        <div class="mb-3 flex items-center justify-between border-b border-borderMuted pb-2">
-          <span class="text-white font-semibold">YOLOv8 OBJECT DETECTION STREAM</span>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-borderMuted pb-2">
+          <span class="min-w-0 break-words text-white font-semibold">YOLOv8 OBJECT DETECTION STREAM</span>
           <span class="text-terminal">CONFIDENCE: 94.2%</span>
         </div>
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
