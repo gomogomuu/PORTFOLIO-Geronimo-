@@ -23,7 +23,7 @@ const timelineData = [
     visualTitle: 'ICPC ASIA JAKARTA 2025 — 84TH PLACE',
     visualCode: `STATUS: ACADEMIC + ICPC 2025 QUALIFIED\n• Algorithm & Programming : GRADE A\n• Linear Algebra          : GRADE A\n• SafeBite Paper & Poster : DELIVERED\n• ICPC Asia Jakarta 2025  : 84 / 500 TEAMS\n• Integrity Check         : VERIFIED`,
     heading: '2025 — ACADEMICS, SAFEBITE RESEARCH & ICPC',
-    body: 'Demonstrated technical consistency by earning Grade A in Algorithm & Programming and Linear Algebra while designing SafeBite (YOLOv8 & IoT food allergen detection) with a full research draft and A1 poster. Qualified for the 2025 ICPC Asia Jakarta National Contest and placed 84th out of 500 teams representing BINUS University.',
+    body: 'Demonstrated technical consistency by earning Grade A in Algorithm & Programming and Linear Algebra while leading SafeBite (YOLOv8 & IoT food allergen detection) as 1st Author of an accepted research paper with an A1 poster. Qualified for the 2025 ICPC Asia Jakarta National Contest and placed 84th out of 500 teams representing BINUS University.',
     media: {
       title: 'ICPC ASIA JAKARTA 2025 — 84TH PLACE',
       caption: 'The 2025 ICPC Asia Jakarta – Indonesia National Contest • 25–26 October 2025',
@@ -44,6 +44,11 @@ const timelineData = [
           src: './images/icpc-2025/03-honor.jpeg',
           alt: 'ICPC Asia Jakarta 2025 Certificate — Honor',
           caption: '03 // Honor Certificate'
+        },
+        {
+          src: './images/projects/safebite/SAFEBITE_PAPER.jpg',
+          alt: 'SafeBite Accepted Research Paper — 1st Author Geronimo Cesario',
+          caption: '04 // SafeBite Accepted Research Paper — 1st Author'
         }
       ]
     }

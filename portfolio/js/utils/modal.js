@@ -1,4 +1,6 @@
 // MODAL & UTILITY CONTROLS
+let lightboxSource = 'timeline';
+
 function openModal(id) {
   const el = document.getElementById(id);
   el.classList.remove('hidden');
@@ -49,22 +51,34 @@ function fallbackCopyEmail(email) {
 }
 
 document.addEventListener('keydown', (e) => {
+  const certificateModal = document.getElementById('certificate-modal');
+  const projectModal = document.getElementById('project-modal');
+  const cvModal = document.getElementById('cv-modal');
+  const isCertOpen = certificateModal && !certificateModal.classList.contains('hidden');
+  const isProjectOpen = projectModal && !projectModal.classList.contains('hidden');
+
   if (e.key === 'Escape') {
-    closeModal('project-modal');
-    closeModal('cv-modal');
-    closeModal('certificate-modal');
+    if (isCertOpen) {
+      closeModal('certificate-modal');
+      return;
+    }
+    if (isProjectOpen) closeModal('project-modal');
+    if (cvModal && !cvModal.classList.contains('hidden')) closeModal('cv-modal');
     return;
   }
 
-  const projectModal = document.getElementById('project-modal');
-  if (projectModal && !projectModal.classList.contains('hidden')) {
-    if (e.key === 'ArrowLeft') changeProjectSlide(-1);
-    if (e.key === 'ArrowRight') changeProjectSlide(1);
+  if (isCertOpen) {
+    if (e.key === 'ArrowLeft') {
+      lightboxSource === 'project' ? changeProjectSlide(-1) : changeTimelineSlide(-1);
+    }
+    if (e.key === 'ArrowRight') {
+      lightboxSource === 'project' ? changeProjectSlide(1) : changeTimelineSlide(1);
+    }
+    return;
   }
 
-  const certificateModal = document.getElementById('certificate-modal');
-  if (certificateModal && !certificateModal.classList.contains('hidden')) {
-    if (e.key === 'ArrowLeft') changeTimelineSlide(-1);
-    if (e.key === 'ArrowRight') changeTimelineSlide(1);
+  if (isProjectOpen) {
+    if (e.key === 'ArrowLeft') changeProjectSlide(-1);
+    if (e.key === 'ArrowRight') changeProjectSlide(1);
   }
 });

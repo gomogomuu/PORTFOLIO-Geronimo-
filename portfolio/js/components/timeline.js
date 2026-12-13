@@ -114,6 +114,7 @@ function openTimelineMedia() {
   const images = getTimelineMediaImages(media);
   if (!images.length) return;
 
+  lightboxSource = 'timeline';
   if (timelineSlide >= images.length) timelineSlide = 0;
   renderTimelineModal();
   openModal('certificate-modal');

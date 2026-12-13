@@ -29,12 +29,14 @@ const projectsData = [
     year: '2025 – 2026',
     tag: 'COMPUTER VISION • YOLOv8 + IoT',
     title: 'SAFEBITE AI',
+    role: '1st Author & Lead ML/IoT Engineer',
     summary: 'Real-time food allergen detection and nutrition computation system (Mifflin-St Jeor) powered by YOLOv8 (>80% mAP) and IoT hardware integration.',
     problem: 'Individuals with food allergies struggle to verify hidden ingredients and estimate caloric/macronutrient intake quickly when dining out.',
     solution: 'Developed an end-to-end computer vision pipeline using YOLOv8 and a custom Roboflow dataset (>80% mAP on validation sets), optimized image preprocessing and inference workflows for IoT hardware modules, and implemented an automated caloric and macronutrient computation engine based on the Mifflin-St Jeor equation.',
     stack: ['Python', 'YOLOv8', 'Roboflow', 'IoT Integration', 'Computer Vision'],
-    metric: '>80% mAP Validation • A1 Poster & Full Draft',
+    metric: 'Accepted Research Paper • 86.68% Val / 81.03% Test mAP@50 • <10ms Inference',
     githubUrl: 'https://github.com/gomogomuu/SAFEBITE',
+    paperUrl: './assets/SafeBite_Research_Paper.pdf',
     images: [
       {
         src: './images/projects/safebite/SAFEBITE1.jpg',
@@ -50,6 +52,11 @@ const projectsData = [
         src: './images/projects/safebite/SAFEBITE3.jpg',
         alt: 'YOLOv8 inference logs and /predict API response',
         caption: '03 // YOLOv8 Inference Logs & /predict API'
+      },
+      {
+        src: './images/projects/safebite/SAFEBITE_PAPER.jpg',
+        alt: 'SafeBite accepted research paper — 1st Author Geronimo Cesario',
+        caption: '04 // Accepted Research Paper — 1st Author'
       }
     ]
   },
