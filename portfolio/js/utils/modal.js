@@ -22,7 +22,7 @@ function showCopiedFeedback() {
 }
 
 function copyEmail() {
-  const email = 'geronimocesario1@gmail.com';
+  const email = 'geronimo.cesario1@gmail.com';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(email)
       .then(showCopiedFeedback)

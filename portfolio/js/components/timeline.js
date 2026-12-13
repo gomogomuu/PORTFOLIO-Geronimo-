@@ -56,7 +56,7 @@ function renderTimelineVisual() {
     </div>
     ${active ? `
       <div class="relative my-3 flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden border border-borderMuted ${current.media.frame === 'light' ? 'bg-white' : 'bg-obsidian'} p-1">
-        <button onclick="openTimelineMedia()" aria-label="Lihat ${current.media.title}"
+        <button onclick="openTimelineMedia()" aria-label="View ${current.media.title}"
                 class="group relative flex h-full w-full items-center justify-center overflow-hidden">
           <img src="${active.src}" alt="${active.alt || current.media.title}" loading="lazy"
                class="h-full w-full object-contain" />
@@ -68,9 +68,9 @@ function renderTimelineVisual() {
           <span class="pointer-events-none absolute left-2 top-2 border border-borderActive bg-obsidian/90 px-1.5 py-0.5 font-mono text-[10px] text-neutral-300">
             ${timelineSlide + 1} / ${images.length}
           </span>
-          <button onclick="changeTimelineSlide(-1)" aria-label="Gambar sebelumnya"
+          <button onclick="changeTimelineSlide(-1)" aria-label="Previous image"
                   class="absolute left-2 top-1/2 z-10 -translate-y-1/2 border border-borderActive bg-obsidian/90 px-2 py-1 font-mono text-sm text-neutral-300 transition-colors hover:border-white hover:text-terminal">‹</button>
-          <button onclick="changeTimelineSlide(1)" aria-label="Gambar berikutnya"
+          <button onclick="changeTimelineSlide(1)" aria-label="Next image"
                   class="absolute right-2 top-1/2 z-10 -translate-y-1/2 border border-borderActive bg-obsidian/90 px-2 py-1 font-mono text-sm text-neutral-300 transition-colors hover:border-white hover:text-terminal">›</button>
         ` : ''}
       </div>
@@ -137,9 +137,9 @@ function renderTimelineModal() {
     <div class="relative mt-4 border border-borderActive ${media.frame === 'light' ? 'bg-white' : 'bg-obsidian'} p-2">
       <img src="${active.src}" alt="${active.alt || media.title}" class="mx-auto max-h-[68vh] w-full object-contain" />
       ${images.length > 1 ? `
-        <button onclick="changeTimelineSlide(-1)" aria-label="Gambar sebelumnya"
+        <button onclick="changeTimelineSlide(-1)" aria-label="Previous image"
                 class="absolute left-2 top-1/2 -translate-y-1/2 border border-borderActive bg-obsidian/90 px-3 py-2 font-mono text-lg text-white transition-colors hover:border-white hover:text-terminal">‹</button>
-        <button onclick="changeTimelineSlide(1)" aria-label="Gambar berikutnya"
+        <button onclick="changeTimelineSlide(1)" aria-label="Next image"
                 class="absolute right-2 top-1/2 -translate-y-1/2 border border-borderActive bg-obsidian/90 px-3 py-2 font-mono text-lg text-white transition-colors hover:border-white hover:text-terminal">›</button>
       ` : ''}
     </div>

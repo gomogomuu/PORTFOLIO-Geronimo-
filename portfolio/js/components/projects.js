@@ -46,7 +46,7 @@ function renderProjects() {
         </div>
       </div>
       <div class="mt-5 border-t border-borderMuted pt-3 flex items-center justify-between font-mono text-[11px] text-neutral-400 group-hover:text-white">
-        <span>↗ KLIK UNTUK LIHAT SCREENSHOT & DETAIL</span>
+        <span>↗ CLICK TO VIEW SCREENSHOTS &amp; DETAILS</span>
         <span>0${idx + 1}</span>
       </div>
     `;
@@ -81,7 +81,7 @@ function goToProjectSlide(slideIdx) {
 function handleModalImageError(imgEl, src) {
   const placeholder = document.createElement('div');
   placeholder.className = 'p-6 text-center font-mono text-xs text-neutral-500';
-  placeholder.textContent = `[Gambar belum tersedia: ${src}]`;
+  placeholder.textContent = `[Image not available: ${src}]`;
   imgEl.replaceWith(placeholder);
 }
 
@@ -126,6 +126,7 @@ function renderProjectModal() {
     <div class="pr-24">
       <span class="font-mono text-xs uppercase tracking-widest text-terminal">${p.tag} // ${p.year}</span>
       <h3 class="mt-1 font-display text-2xl font-bold uppercase text-white">${p.title}</h3>
+      <p class="mt-1 font-mono text-[11px] uppercase tracking-wider text-neutral-400">ROLE: ${p.role || 'SOLO END-TO-END ENGINEER (IDEATION → MVP)'}</p>
     </div>
     ${sliderHTML}
     <div class="mt-5 space-y-4 text-sm">
